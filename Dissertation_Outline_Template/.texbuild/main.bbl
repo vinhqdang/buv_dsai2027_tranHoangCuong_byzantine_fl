@@ -1,0 +1,38 @@
+\begin{thebibliography}{1}
+
+\bibitem{Greene-Williams-1997}
+D.~Greene and P.~C. Williams.
+\newblock {\em Linear Accelerators for Radiation Therapy}.
+\newblock IOP Publishing Ltd., Bristol and Philadelphia, 1997.
+\newblock Link: {\url{https://doi.org/10.1201/9780429246562}}.
+
+\bibitem{ISO-8807}
+ISO/IEC.
+\newblock {\em Information Processing Systems -- Open Systems Interconnection -- {LOTOS} -- A Formal Description Technique based on the Temporal Ordering of Observational Behaviour}.
+\newblock ISO/IEC 8807. International Organization for Standardization, Geneva, Switzerland, 1989.
+\newblock Link: {\url{https://www.iso.org/standard/16258.html}}.
+
+\bibitem{Jacobson-Andersen-1997}
+J.~Jacobson and O.~Andersen.
+\newblock Software controlled medical devices.
+\newblock Technical Report SP-Rapport 1997:11, European Network of Clubs for Reliability and Safety of Software, Apr. 1997.
+\newblock ISBN 91-7848-669-6. Link: {\url{https://www.diva-portal.org/smash/get/diva2:962037/FULLTEXT01.pdf}}.
+
+\bibitem{Ji-Turner-1999c}
+{Ji He} and K.~J. Turner.
+\newblock Specification and verification of synchronous hardware using {LOTOS}.
+\newblock In J.~Wu, S.~T. Chanson, and Q.~Gao, editors, {\em Proc.\ Formal Methods for Protocol Engineering and Distributed Systems (FORTE XII/PSTV XIX)}, pages 295--312, London, UK, Oct. 1999. Kluwer Academic Publishers.
+\newblock Link: {\url{https://doi.org/10.1007/978-0-387-35578-8_17}}.
+
+\bibitem{CSM-research-page}
+U.~of~Stirling.
+\newblock Computing science and mathematics research home page.
+\newblock \url{https://www.cs.stir.ac.uk/research/} (accessed Sep 29, 2025).
+
+\bibitem{Turner-2007a}
+K.~J. Turner.
+\newblock Representing and analysing composed web services using {Cress}.
+\newblock {\em Network and Computer Applications}, 30(2):541--562, Apr. 2007.
+\newblock Link: {\url{https://doi.org/10.1016/j.jnca.2006.02.001}}.
+
+\end{thebibliography}
