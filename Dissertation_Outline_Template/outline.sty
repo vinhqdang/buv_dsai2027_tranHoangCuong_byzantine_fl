@@ -34,6 +34,7 @@
 \renewcommand{\bibname}{References}
 
 \newcommand{\bs}{$\backslash$}			% Backslash
+\newcommand{\degree}[1]{\gdef\@degree{#1}}
 
 % Title page
 
@@ -67,9 +68,13 @@
     \vfil
     \begin{center}
     {
-      \bf Dissertation Outline
+      \bf { \it \@date }
       \vskip 1.5em
-      { \it \@date }
+      Word Count:
+      \vskip 1.5em
+      Dissertation Outline
+      \vskip 1.5em
+      {\small\mdseries\itshape\@degree}
     }
     \end{center} \par
     \null

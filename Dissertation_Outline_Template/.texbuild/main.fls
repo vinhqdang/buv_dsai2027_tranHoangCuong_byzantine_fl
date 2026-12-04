@@ -1,4 +1,4 @@
-PWD D:/AQ-FL-Repo/Dissertation_Outline_Template
+PWD d:/AQ-FL-Repo/Dissertation_Outline_Template
 INPUT c:/Users/cuong/AppData/Roaming/TinyTeX/texmf.cnf
 INPUT c:/Users/cuong/AppData/Roaming/TinyTeX/texmf-dist/web2c/texmf.cnf
 INPUT c:/Users/cuong/AppData/Roaming/TinyTeX/texmf-var/web2c/pdftex/pdflatex.fmt
@@ -87,6 +87,8 @@ INPUT c:/Users/cuong/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/rerunfilecheck
 INPUT c:/Users/cuong/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
 INPUT c:/Users/cuong/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
 INPUT c:/Users/cuong/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
+INPUT c:/Users/cuong/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/tools/longtable.sty
+INPUT c:/Users/cuong/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/tools/longtable.sty
 INPUT c:/Users/cuong/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
 INPUT c:/Users/cuong/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
 INPUT .texbuild/main.aux
@@ -111,6 +113,8 @@ INPUT c:/Users/cuong/AppData/Roaming/TinyTeX/texmf-dist/fonts/tfm/public/cm/cmti
 INPUT c:/Users/cuong/AppData/Roaming/TinyTeX/texmf-dist/fonts/tfm/public/cm/cmbx12.tfm
 INPUT c:/Users/cuong/AppData/Roaming/TinyTeX/texmf-dist/fonts/tfm/public/cm/cmr12.tfm
 INPUT c:/Users/cuong/AppData/Roaming/TinyTeX/texmf-dist/fonts/tfm/public/cm/cmbx12.tfm
+INPUT c:/Users/cuong/AppData/Roaming/TinyTeX/texmf-dist/fonts/tfm/public/cm/cmbx10.tfm
+INPUT c:/Users/cuong/AppData/Roaming/TinyTeX/texmf-dist/fonts/tfm/public/cm/cmti10.tfm
 INPUT c:/Users/cuong/AppData/Roaming/TinyTeX/texmf-dist/fonts/tfm/public/cm/cmbx10.tfm
 INPUT c:/Users/cuong/AppData/Roaming/TinyTeX/texmf-dist/fonts/tfm/public/cm/cmti10.tfm
 INPUT c:/Users/cuong/AppData/Roaming/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map
@@ -147,6 +151,7 @@ INPUT .texbuild/main.out
 INPUT c:/Users/cuong/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb
 INPUT c:/Users/cuong/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb
 INPUT c:/Users/cuong/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb
+INPUT c:/Users/cuong/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb
 INPUT c:/Users/cuong/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb
 INPUT c:/Users/cuong/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb
 INPUT c:/Users/cuong/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb
