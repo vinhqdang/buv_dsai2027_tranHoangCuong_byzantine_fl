@@ -26,7 +26,7 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Introduction %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\chapter{Introduction (about 800 words)}
+\chapter{Introduction}
 \label{introduction}
 
 This dissertation builds and evaluates Adversarial Post-Quantum Federated Learning (AQ-FL), a prototype for financial fraud detection. 
@@ -138,7 +138,7 @@ for architectural evaluation.
 \textbf{Variable} & \textbf{In Scope} & \textbf{Out of Scope} \\
 \hline
 \endhead
-Dataset & IEEE-CIS (primary benchmark); Vietnam Cashless Transactions 2026 (secondary, schema-generalisation probe) & Other datasets \\ \hline
+Dataset & IEEE-CIS (primary benchmark); European Credit Card Fraud Detection (secondary, schema-generalisation probe) & Other datasets \\ \hline
 Attacks & Sign-flipping, label-flipping, backdoor & Other attacks \\ \hline
 Model & MLP (Multi-Layer Perceptron) & Other models \\ \hline
 Crypto & ML-KEM-768 (mask/channel key establishment); ML-DSA-65; AES-256-GCM & Primitive design; cryptanalysis \\ \hline
@@ -191,13 +191,13 @@ clients against a provisional 90\% target.
 \item During Spring project weeks 7--8, implement spectral clustering and
 compare it with the other defences in a five-configuration ablation. Assess
 the five target metrics across the malicious-fraction sweep, then repeat the
-utility comparison on Vietnam Cashless Transactions 2026 as a
+utility comparison on European Credit Card Fraud Detection as a
 schema-generalisation probe.
 \end{enumerate}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% State-of-The-Art %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\chapter{State of The Art (about 1200 words)}
+\chapter{State of the Art}
 \label{state}
 
 Six influential studies inform AQ-FL's design. This literature review follows
@@ -234,131 +234,194 @@ architectural relevance.
   \label{tab:thematic-coverage}
 \end{table}
 
-Discuss the work of others in the same area as your project. Show critical
-awareness of what others have done, and how you hope to extend or complement
-existing capabilities.
+\section{Federated Learning and Data Heterogeneity}
 
-This section may also include a discussion of relevant technologies and
-a critical analysis of which technologies you plan to use for the project.
+Federated learning allows institutions to train a shared model without
+exchanging their transaction records. However, the effectiveness of this
+approach depends on how locally trained models are combined. Arbaoui et
+al.~\cite{arbaoui_federated_2024} identify data heterogeneity, efficiency,
+security and privacy as key considerations when selecting an aggregation
+method.
 
-It is important to write a {\em critical} literature review that identifies
-gaps in current solutions and that clearly shows how the project was driven to
-address these gaps. Avoid a banal description of related work that
-does not carefully analyse its strengths and weaknesses.
-Compare strengths and weaknesses of related work explicitly to your
-planned project.
+One widely used approach is Federated Averaging (FedAvg). With $n_k$ samples
+at client $k$ and $n=\sum_{k=1}^{K}n_k$, it combines local models
+$w_k^{(t+1)}$ into the global model $w^{(t+1)}$:
+\begin{equation}
+  w^{(t+1)} = \sum_{k=1}^{K} \frac{n_k}{n} w_k^{(t+1)}.
+  \label{eq:fedavg}
+\end{equation}
+Although simple and computationally efficient, FedAvg can struggle when clients have
+substantially different data distributions.
 
-Avoid copying from sources. Use verbatim quotations sparingly and correctly:
-Use quotation marks and cite the source.
+Arbaoui et al.~\cite{arbaoui_federated_2024} demonstrate that FedBN and
+Power-of-Choice can outperform FedAvg under certain label-skew conditions on
+FashionMNIST. However, financial fraud detection presents a different
+challenge. Unlike balanced image classification, fraudulent transactions are
+rare, and their prevalence varies between institutions. A smaller institution
+may contain valuable fraud patterns but receive less influence during
+sample-weighted aggregation. Consequently, these findings require independent
+evaluation on financial transaction data.
 
-Give references to other work by using citations like
-\cite{arbaoui_federated_2024}. The current references cover Byzantine
-aggregation \cite{li_experimental_2024}, secure federated learning
-\cite{so_byzantine-resilient_2021,jahani-nezhad_byzsecagg_2025}, poisoning
-attacks \cite{fang_local_2020}, post-quantum federated learning
-\cite{zhang_pqsf_2024}, and the post-quantum transition
-\cite{moody_transition_2026}.
-\textbf{Observe that all references should have a hyperlink to the work,
-  as can be observed in the bibliography below.}
+AQ-FL retains FedAvg as its unprotected baseline rather than adding another
+heterogeneity-aware aggregator. A centralised MLP provides a reference for assessing the
+impact of decentralised training, while a pairwise-masked FL baseline measures
+the additional cost of protecting individual updates.
 
-The list of references is created with a {\it thebibliography} environment and
-\textit{{\bs}bibitem} commands in a `.bbl' file. Unless you are willing to
-invest time in creating Bib\TeX\ bibliographies, you can do this by hand.
+\section{Byzantine Attacks and Robust Aggregation}
 
+FedAvg does not distinguish between honest and malicious contributions. A
+compromised client may exploit this weakness by submitting poisoned updates
+that influence the global model.
 
-\section{First Section}
-\label{state-section1}
+Li et al.~\cite{li_experimental_2024} compare eight aggregation schemes under
+different Byzantine attacks. An important finding is that some robust
+aggregation methods perform poorly on non-IID data even without malicious
+participants. This is particularly relevant to financial institutions, where
+legitimate differences in transaction patterns may cause honest updates to
+appear suspicious.
 
-Your state of the art chapter will probably be long enough to benefit from
-being divided into sections using the \textit{{\bs}section} command.
+AQ-FL investigates three poisoning attacks: label-flipping, which corrupts
+training labels; sign-flipping, which reverses the direction of model updates;
+and backdoor poisoning, which targets predictions associated with a specific
+trigger. Unlike untargeted attacks, a backdoor may preserve overall predictive
+performance while causing targeted misclassifications.
 
+Fang et al.~\cite{fang_local_2020} demonstrate that carefully constructed
+poisoning attacks can undermine existing Byzantine-robust aggregation methods.
+Their default adversarial proportion of 20\% informs AQ-FL's experimental
+setting. However, this project investigates simpler, non-adaptive attacks
+rather than reproducing their optimisation-based attack strategy.
 
-\subsection{First Subsection}
-\label{state-subsection1}
+Krum identifies a representative update by examining distances between
+clients, while MultiKrum selects several updates for aggregation. Trimmed mean
+instead removes extreme values from individual model coordinates. These
+approaches provide useful comparisons, but singleton Krum exposes the selected
+contribution, and trimmed mean requires access to individual coordinates that
+pairwise masking conceals.
 
-If necessary, also use subsections. Subsections are entered using the
-\textit{{\bs}subsection} command.
+Li et al.'s clustering-based defence motivates investigating spectral
+clustering, which can operate on reconstructed pairwise distances without
+accessing individual update coordinates. However, its effectiveness depends
+on whether honest and malicious updates form distinguishable groups. AQ-FL
+must therefore measure both malicious-client detection and honest-client
+rejection, rather than assuming that unusual updates are necessarily
+malicious.
 
+\section[The Resilience--Privacy Paradox and Post-Quantum Security]{The Resilience--Privacy Paradox and\\Post-Quantum Security}
 
-\subsection{Second Subsection}
-\label{state-subsection2}
+Keeping transaction records local does not guarantee confidentiality because
+individual model updates may reveal information about the underlying training
+data \cite{arbaoui_federated_2024,so_byzantine-resilient_2021}. Pairwise
+masking addresses direct disclosure by concealing individual updates while
+allowing the server to recover their aggregate.
 
-Notice how \LaTeX\ numbers sections and subsections automatically.
-Very convenient if you move things around.
+However, this protection introduces an architectural conflict. Once
+individual updates are concealed, the server cannot directly calculate the
+distances required by geometric Byzantine defences. Protecting updates
+therefore restricts the information available for identifying malicious
+contributions.
 
+Quantum computing presents a separate security challenge. Conventional
+public-key cryptography based on factorisation and discrete logarithms is
+vulnerable to sufficiently capable quantum computers. NIST's transition
+guidance \cite{moody_transition_2026} motivates the adoption of ML-KEM-768 for
+key establishment and ML-DSA-65 for authentication, alongside AES-256-GCM for
+transport protection.
 
-\subsubsection{First Subsubsection}
-\label{state-subsubsection1}
+Zhang et al.'s PQSF \cite{zhang_pqsf_2024} demonstrates how post-quantum
+cryptography can be integrated into secure federated learning. Its combination
+of lattice-based secret sharing and double masking reportedly reduces
+computational overhead by approximately 20\% compared with its selected
+alternatives. It also supports dropout recovery, although Byzantine filtering
+is not its principal objective.
 
-If you really need subsubsections, enter these using the
-\textit{{\bs}subsubsection} command.
-(Notice that subsubsections aren't numbered.)
+AQ-FL adopts PQSF's motivation for quantum-resistant aggregation but uses
+standardised cryptographic primitives and Shamir secret sharing instead. An
+additional concern arises when the server receives both full-set and filtered
+aggregates: subtracting one from the other may reveal excluded contributions.
+Deferring masked-update transmission until after filtering addresses this
+particular disclosure risk while avoiding unnecessary communication.
 
+\section{Existing Privacy-Preserving Byzantine Defences}
 
-You may include figures with diagrams and statistics.
-(If you copy these, make sure you have permission to do so and
-attribute the source.)
-Figures are created with the \textit{figure} environment, while tables are
-created with the \textit{table} environment. They are identified by the
-\textit{{\bs}label} command, and are referenced by the \textit{{\bs}ref}
-command. Graphics are inserted with the \textit{{\bs}graphic} command. Captions
-are entered using the \textit{{\bs}caption} command. As an example of a figure,
-consider Figure~\ref{figure-diagram}.
+So et al.'s Byzantine-Resilient Secure Aggregation (BREA)
+\cite{so_byzantine-resilient_2021} addresses the conflict between
+confidentiality and Byzantine resilience through quantisation, verifiable
+secret sharing and secure distance computation. These mechanisms allow
+MultiKrum selection without directly disclosing individual model updates.
 
-The native format for \LaTeX\ graphics is EPS (Encapsulated PostScript).
-Graphical editors are usually capable of producing EPS. When outputting to PDF
-(Portable Document Format), the native graphics format is also PDF. Conversion
-of EPS to PDF is supported by a number of \TeX\ toolsets.
+BREA's principal strength is its integration of confidentiality and
+robustness under explicit security assumptions. However, sharing
+high-dimensional model updates introduces communication costs, while its
+discrete-logarithm-based verification is not quantum-resistant.
 
-\begin{figure}
+AQ-FL investigates whether smaller representations of model updates can
+retain sufficient information for filtering. These representations, referred
+to as sketches, are distributed across three non-colluding committee members
+using Shamir secret sharing. This introduces an additional trust assumption
+and sacrifices BREA's share-verification guarantees.
 
-  \graphic{figure}
-  \caption{Highly Technical Diagram}
-  \label{figure-diagram}
+Jahani-Nezhad et al.'s ByzSecAgg \cite{jahani-nezhad_byzsecagg_2025}
+provides a different solution. Rather than reducing model dimensionality, it
+partitions updates using ramp secret sharing and employs coded computation to
+calculate distances. Constant-size vector commitments reduce the
+communication needed for verification.
 
-\end{figure}
+Its communication improvements over BREA demonstrate that introducing an
+additional committee is not the only way to improve efficiency. Unlike
+ByzSecAgg, AQ-FL reduces the amount of information used for distance
+computation, potentially lowering overhead at the expense of distance
+accuracy.
+
+These approaches highlight an important trade-off: BREA and ByzSecAgg
+preserve full-vector geometry and provide verification mechanisms, whereas
+AQ-FL investigates a simpler, more restricted architecture. Comparing
+equivalent defences before and after projection is therefore necessary to
+determine whether compression reduces overhead without unacceptable losses
+in filtering effectiveness.
+
+\section{Research Gap and Proposed Approach}
+
+The reviewed studies address different aspects of secure federated learning.
+Arbaoui et al. establish the aggregation challenges, Li and Fang demonstrate
+limitations of existing Byzantine defences, BREA and ByzSecAgg combine secure
+aggregation with robust selection, and PQSF introduces post-quantum
+protection.
+
+Within this selected literature, the combined challenge of quantum-resistant
+masking, Byzantine filtering and efficient computation remains an opportunity
+for further investigation.
+
+AQ-FL explores whether compact, secret-shared sketches can provide sufficient
+information for Byzantine filtering. For $K$ clients, model dimension $D$ and
+sketch dimension $d$, projection reduces pairwise distance computation from
+$\mathcal{O}(K^2D)$ to $\mathcal{O}(K^2d)$. However, generating dense
+projections introduces $\mathcal{O}(KDd)$ computation, meaning that smaller
+sketches do not necessarily reduce overall latency.
+
+Furthermore, projection may conceal malicious changes, while reconstructed
+distances reveal information about relationships between updates. AQ-FL
+therefore limits its security claims to the stated threat model.
+
+The intended contribution is not to establish universal superiority over
+existing protocols, but to determine whether the proposed architecture
+achieves a favourable balance between security, model utility and efficiency
+through controlled experimentation.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Prototype Development %%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\chapter{Prototype Development (about 1200 words)}
+\chapter{Prototype Development}
 \label{prototype}
-
-Discuss briefly the work you have done on the development of the prototype. The prototype may consist of a number of (not yet integrated) pieces of code. CRITICALLY evaluate the approach you have taken and how well the prototype functions. Discuss any issues you have overcome, or you are currently working on. The use of screenshots and small code extracts will support your discussion.
-
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Evaluation Plan %%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\chapter{Evaluation Plan (about 400 words)}
+\chapter{Evaluation Plan}
 \label{evaluation}
-
-Describe how you will evaluate to what degree your project has achieved
-the previously defined objectives. Define what counts as success and
-how you will measure it. (That's why objectives need to be measurable.)
-
-Your evaluation may involve usability testing: outline how you will recruit
-testers, how you will conduct tests, and what level of usability counts as
-success.
-Or you may do performance evaluation: outline how you will measure performance,
-what input data you will be using, and what level of performance counts as
-success.
-
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Project Plan %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\chapter{Project Plan (about 400 words)}
+\chapter{Project Plan}
 \label{plan}
-
-Provide a plan for the remainder of the project.
-This should identify the remaining pieces of work (deliverables)
-and when you plan to complete them.
-Don't forget to include mandatory project elements (interim demo, poster,
-final dissertation) amongst the deliverables.
-Plan enough time to write the dissertation and get feedback on a draft
-from your supervisor.
-
-You can present the plan as a table, or as list of tasks and deliverables
-(with completion dates).
-
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Citations %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 

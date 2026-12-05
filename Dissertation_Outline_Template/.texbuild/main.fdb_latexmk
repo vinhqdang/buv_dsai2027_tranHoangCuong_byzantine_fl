@@ -1,16 +1,16 @@
 # Fdb version 4
-["bibtex .texbuild/main"] 1796466085.46564 ".texbuild/main.aux" ".texbuild/main.bbl" ".texbuild/main" 1796466086.21471 0
+["bibtex .texbuild/main"] 1796470302.40348 ".texbuild/main.aux" ".texbuild/main.bbl" ".texbuild/main" 1796470302.87461 0
   "./AQ-FL_dissertation_outline.bib" 1796457204 3224 424d397ab2659e1fa2d514593361f24e ""
-  ".texbuild/main.aux" 1796466086 5644 720585f918d112b936608c720ed571cd "pdflatex"
+  ".texbuild/main.aux" 1796470302 5386 c7f480487b961d5ccebbfe0c88a4e5c3 "pdflatex"
   "c:/Users/cuong/AppData/Roaming/TinyTeX/texmf-dist/bibtex/bst/base/unsrt.bst" 1785902955 18030 1376b4b231b50c66211e47e42eda2875 ""
   (generated)
   ".texbuild/main.bbl"
   ".texbuild/main.blg"
   (rewritten before read)
-["pdflatex"] 1796466085.52204 "main.tex" ".texbuild/main.pdf" "main" 1796466086.21548 0
-  ".texbuild/main.aux" 1796466086 5644 720585f918d112b936608c720ed571cd "pdflatex"
-  ".texbuild/main.bbl" 1796466085 2153 01eb3f89950761b2666f169696772e19 "bibtex .texbuild/main"
-  ".texbuild/main.out" 1796466086 2032 b48dc81a8ac08dcd2ba0142479dfb817 "pdflatex"
+["pdflatex"] 1796470302.45272 "main.tex" ".texbuild/main.pdf" "main" 1796470302.87507 0
+  ".texbuild/main.aux" 1796470302 5386 c7f480487b961d5ccebbfe0c88a4e5c3 "pdflatex"
+  ".texbuild/main.bbl" 1796470302 2153 01eb3f89950761b2666f169696772e19 "bibtex .texbuild/main"
+  ".texbuild/main.out" 1796470302 2502 0baa44c7826003aff7be87055119836e "pdflatex"
   "c:/Users/cuong/AppData/Roaming/TinyTeX/texmf-dist/fonts/tfm/public/cm/cmbx10.tfm" 1785902914 1328 c834bbb027764024c09d3d2bf908b5f0 ""
   "c:/Users/cuong/AppData/Roaming/TinyTeX/texmf-dist/fonts/tfm/public/cm/cmbx12.tfm" 1785902914 1324 c910af8c371558dc20f2d7822f66fe64 ""
   "c:/Users/cuong/AppData/Roaming/TinyTeX/texmf-dist/fonts/tfm/public/cm/cmmi10.tfm" 1785902914 1528 abec98dbc43e172678c11b3b9031252a ""
@@ -31,6 +31,9 @@
   "c:/Users/cuong/AppData/Roaming/TinyTeX/texmf-dist/fonts/tfm/public/cm/cmti12.tfm" 1785902914 1484 ed72f8f5cf654cda15ecc8e32bfcbee5 ""
   "c:/Users/cuong/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb" 1785902953 34811 78b52f49e893bcba91bd7581cdc144c0 ""
   "c:/Users/cuong/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb" 1785902953 32080 340ef9bf63678554ee606688e7b5339d ""
+  "c:/Users/cuong/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb" 1785902953 30251 6afa5cb1d0204815a708a080681d4674 ""
+  "c:/Users/cuong/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb" 1785902953 36299 5f9df58c2139e7edcf37c8fca4bd384d ""
+  "c:/Users/cuong/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb" 1785902953 35469 dcf3a5f2fc1862f5952e3ee5eb1d98c4 ""
   "c:/Users/cuong/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb" 1785902953 35752 024fb6c41858982481f6968b5fc26508 ""
   "c:/Users/cuong/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb" 1785902953 32722 d7379af29a190c3f453aba36302ff5a9 ""
   "c:/Users/cuong/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb" 1785902953 32726 39f0f9e62e84beb801509898a605dbd5 ""
@@ -84,10 +87,9 @@
   "c:/Users/cuong/AppData/Roaming/TinyTeX/texmf-var/web2c/pdftex/pdflatex.fmt" 1785903001 2251092 e599a47676d75c0446c6c3f68b9eb1b5 ""
   "c:/Users/cuong/AppData/Roaming/TinyTeX/texmf.cnf" 1785963979 956 d63b177cf636439dc911dbf9e6a15b49 ""
   "figs/aq_fl_trinity.pdf" 1796460306 123665 60baef64f4c9b0bcd4af0558b6a5dcf5 ""
-  "figure.eps" 1796405960 28165 4b1be635438b51b34de340b56e9f7537 ""
   "graphic.sty" 1796405960 1051 57618fae4c3588a53939df81c9c813e8 ""
   "intro.sty" 1796405960 646 a3f887f3c11c026eb2d6305ef753851b ""
-  "main.tex" 1796466075 17903 4162273ac9eedd4cfe216ffcd59d6906 ""
+  "main.tex" 1796470152 22674 47e13b443ae60597cd22d97d65d1fbac ""
   "outline.sty" 1796408931 1872 62f50793bf5a48364015e022f27daf74 ""
   (generated)
   ".texbuild/main.aux"
