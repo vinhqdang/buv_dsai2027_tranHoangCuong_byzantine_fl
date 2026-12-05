@@ -6,6 +6,7 @@
 
 \usepackage{outline}
 \usepackage{longtable}
+\usepackage{float}
 
 \title{AQ-FL: Post-Quantum Byzantine Resilient Federated Learning for Financial Fraud Detection}
 
@@ -28,51 +29,111 @@
 \chapter{Introduction (about 800 words)}
 \label{introduction}
 
-This dissertation builds and evaluates Adversarial Post-Quantum Federated Learning (AQ-FL), a prototype for financial fraud detection. It combines post-quantum cryptography (PQC) with Byzantine-resilient filtering to keep model utility high and latency low.
+This dissertation builds and evaluates Adversarial Post-Quantum Federated Learning (AQ-FL), a prototype for financial fraud detection. 
+It combines post-quantum cryptography (PQC) with Byzantine-resilient filtering while keeping model utility high and latency low.
 
 \section{Background and Context}
 \label{introduction-background}
 
-Detecting financial fraud reliably requires large amounts of transaction data, yet privacy regulations such as the GDPR, together with commercial confidentiality, restrict how financial institutions can share customers' records.
+\nocite{arbaoui_federated_2024,li_experimental_2024,so_byzantine-resilient_2021,jahani-nezhad_byzsecagg_2025,fang_local_2020,zhang_pqsf_2024,moody_transition_2026}
 
-Federated Learning (FL) lets institutions collaborate without centralising their data, but keeping data local does not remove fraud detection's core challenges: fraudulent transactions are rare, creating class imbalance, and institutions' differing transaction patterns and fraud rates (non-IID data) make a consistently performing global model harder to train. These differences also make malicious participants harder to detect: a compromised client could submit poisoned updates, while honest clients' natural variation under non-IID conditions can mask genuinely Byzantine behaviour.
+Detecting financial fraud reliably requires large amounts of transaction data,
+yet privacy regulations such as the \href{https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/}{GDPR},
+together with commercial confidentiality, restrict how financial institutions
+can share customers’ records.
 
-Privacy is a further concern: exchanged model updates can still expose sensitive information, so cryptographic protection matters, especially as future quantum computers could break today's encryption. This raises the risk of harvest-now-decrypt-later attacks, where intercepted data is stored today for decryption once such computers exist.
+Federated Learning (FL) lets institutions collaborate without centralising
+their data, but keeping data local does not remove fraud detection’s core
+challenges: fraudulent transactions are rare, creating class imbalance, and
+institutions’ differing transaction patterns and fraud rates (non-IID data)
+make a consistently performing global model harder to train
+\cite{arbaoui_federated_2024}.
 
-The target audience comprises financial institutions, such as banks and payment processors, that wish to collaboratively train fraud-detection models without exposing customer data. These institutions face four pain points: (1) data silos and privacy regulations, (2) class imbalance and non-IID data, (3) data and model poisoning, and (4) the future threat of quantum decryption. A requirements capture, based on this finance and banking use case, defines the scope below.
+Statistical heterogeneity also complicates the identification of malicious
+participants. A compromised client could deliberately submit poisoned model
+updates to degrade global model performance or induce targeted
+misclassifications. Distinguishing these updates from legitimate variations
+among honest clients remains challenging, as statistical deviation alone is
+not reliable evidence of Byzantine behaviour
+\cite{li_experimental_2024,fang_local_2020}.
 
-\section{Problem analysis}
+Privacy remains a concern because individual model updates may reveal
+sensitive information about the underlying training data. Although transport
+encryption protects communications from external interception, it does not
+prevent the aggregation server from examining decrypted updates. Keeping raw
+data local is therefore insufficient to guarantee privacy
+\cite{so_byzantine-resilient_2021}.
+
+Cryptographic security presents a separate long-term challenge. Future quantum
+computers could undermine conventional public-key cryptography, threatening
+the confidentiality and authenticity of federated communications. This creates
+the risk of harvest-now-decrypt-later attacks, whereby adversaries collect
+encrypted communications today for subsequent decryption
+\cite{moody_transition_2026}.
+
+\section{Problem Analysis}
 \label{introduction-analysis}
 
-The architecture must fulfil four critical requirements:
+The target audience consists of financial institutions, such as banks and
+payment processors, that wish to collaboratively train fraud-detection models
+without exposing customer data. These institutions face four pain points:
+(1) data silos and privacy regulations, (2) class imbalance and non-IID data,
+(3) data and model poisoning, and (4) the future threat of quantum decryption.
+The requirements are motivated by use cases in the scientific literature.
+This is strictly a classroom-based experimental project.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.6\textwidth]{figs/aq_fl_trinity.pdf}
+  \caption{AQ-FL's requirement trinity: model utility, security and efficiency requirements and the trade-offs between them.}
+  \label{fig:aq-fl-trinity}
+\end{figure}
+
+The architecture must fulfil five critical requirements:
 
 \begin{enumerate}
-\item Privacy: protecting sensitive financial information from unauthorised disclosure.
-\item Model Utility: reliable predictive performance on an independent test dataset.
-\item Quantum Resistance: protecting encrypted data against future quantum computers.
-\item Byzantine Resilience: maintaining reliable training despite malicious or faulty participants.
+\item \textbf{Privacy}: preventing direct disclosure of individual model
+updates under stated assumptions.
+
+\item \textbf{Model Utility}: reliable fraud detection on an independent test
+dataset.
+
+\item \textbf{Quantum Resistance}: protecting key establishment and
+authentication against quantum attacks.
+
+\item \textbf{Byzantine Resilience}: limiting the effects of specified poisoning
+attacks.
+
+\item \textbf{Efficiency}: limiting computational latency and communication
+overhead introduced by security mechanisms.
 \end{enumerate}
 
-Meeting these requirements simultaneously is challenging: PQC masking hides model vectors, so the server cannot compute the Euclidean distances a Byzantine defence needs.
+\subsubsection{The Architectural Conflict (The Resilience-Privacy Paradox).}
 
-AQ-FL distributes a compact sketch of each client's update, not the update itself, as secret shares across a small non-colluding committee of three independent parties, each holding only a fragment and never the sketch itself, so no individual share reveals anything, yet the committee's combined computation still yields the distances a defence needs.
+Meeting these requirements simultaneously is challenging because pairwise
+masking conceals model vectors, so the server cannot directly compute the
+Euclidean distances a distance-based Byzantine defence needs.
 
-The pain point, the four requirements and the paradox between them converge on one question.
+AQ-FL distributes a compact sketch of each client's update, not the update itself, as secret shares across a small non-colluding committee of three independent parties, 
+each holding only a fragment and never the sketch itself, so no individual share reveals anything, yet the committee's combined computation still yields the distances a defence needs.
+The pain points, the five requirements and the paradox between them converge on one question.
 
-Research Question: Can a non-colluding committee, computing pairwise distances over secret-shared sketches, let Byzantine-resilient filtering operate on post-quantum-masked federated learning updates --- without any single party seeing an individual update, and within defined targets for model utility, robustness and overhead?
+\textbf{Research Question:} Can a non-colluding committee, computing pairwise distances over secret-shared sketches, let Byzantine-resilient filtering operate on post-quantum-masked federated learning updates --- without any single party seeing an individual update, and within defined targets for model utility, robustness and overhead?
 
 \section{Scope and Objectives}
 \label{introduction-objectives}
 
-AQ-FL is a proof-of-concept prototype: a cross-silo pipeline where simulated financial institutions jointly train one fraud-detection multi-layer perceptron (MLP) model under a server that never sees an individual institution's update, while a defence tries to catch malicious ones anyway.
+AQ-FL is a proof-of-concept prototype: a cross-silo pipeline where simulated
+financial institutions jointly train one fraud-detection multi-layer perceptron
+(MLP) model under a server that uses pairwise-masked FL with selection before
+aggregation. In addition, a centralised MLP will provide a reference point
+for architectural evaluation.
 
 {\small
 \setlength{\tabcolsep}{4pt}
+\renewcommand{\thetable}{\arabic{chapter}}
 \begin{longtable}{|p{0.16\textwidth}|p{0.42\textwidth}|p{0.32\textwidth}|}
-\hline
-\textbf{Variable} & \textbf{In Scope} & \textbf{Out of Scope} \\
-\hline
-\endfirsthead
+\caption{Project scope and exclusions.}\label{tab:scope}\\
 \hline
 \textbf{Variable} & \textbf{In Scope} & \textbf{Out of Scope} \\
 \hline
@@ -80,35 +141,98 @@ AQ-FL is a proof-of-concept prototype: a cross-silo pipeline where simulated fin
 Dataset & IEEE-CIS (primary benchmark); Vietnam Cashless Transactions 2026 (secondary, schema-generalisation probe) & Other datasets \\ \hline
 Attacks & Sign-flipping, label-flipping, backdoor & Other attacks \\ \hline
 Model & MLP (Multi-Layer Perceptron) & Other models \\ \hline
-Crypto & ML-KEM-768 (pairwise masking), ML-DSA-65 (signing), AES-256-GCM (transport) & Primitive crypto design or cryptanalysis \\ \hline
-Secret sharing & Shamir secret sharing, threshold t=1, three-node simulated committee (Rust crate via PyO3/maturin) & Generic MPC (multi-party computation); lattice/LWE (Learning-With-Errors)-based secret sharing; other primitive secure aggregations \\ \hline
-Defences & Spectral Clustering (on the reconstructed distance matrix) & Plaintext defences on raw updates; Bulyan/median/FLTrust \\ \hline
-Baseline & Unsecured FedAvg, Krum, MultiKrum, Trimmed Mean (plaintext, unconstrained) & --- \\ \hline
+Crypto & ML-KEM-768 (mask/channel key establishment); ML-DSA-65; AES-256-GCM & Primitive design; cryptanalysis \\ \hline
+Secret sharing & Degree-one Shamir; three simulated nodes; Rust via PyO3/maturin & General-purpose MPC; other sharing schemes \\ \hline
+Defences & Spectral clustering on sketch distances; Krum/MultiKrum selection & Bulyan, median, FLTrust \\ \hline
+Baselines & Pooled MLP; FedAvg; PQ masking-only FL; plaintext Krum, MultiKrum, trimmed mean and spectral & Other model families \\ \hline
 Simulation & Flower + Ray (10 clients, 3-node committee, single machine) & Networked deployment \\ \hline
-Target Metrics & AUC-ROC $\geq$90\%, ASR (Attack Success Rate) $\leq$10\%, Breakdown Point (largest malicious fraction tolerated) $\geq$20\%, Latency $\leq$200 ms, Expansion Ratio $\leq$3$\times$ (up to 20\% malicious) & ZK sketch-consistency proof; vertical/cross-device FL \\ \hline
+Targets & AUC-ROC $\geq$90\%; ASR $\leq$10\%; tested tolerance $\geq$20\%; latency $\leq$200 ms; expansion $\leq$3$\times$ & ZK sketch consistency; vertical/cross-device FL \\ \hline
 \end{longtable}
 }
 
-AQ-FL assumes independent, non-colluding, static and non-adaptive Byzantine clients; an honest-but-curious server; a non-colluding three-node committee; no client dropout; quantum-secure cryptography; and a stable enterprise VPN (RTT, round-trip time, 20--80 ms; jitter 0--20 ms).
+AQ-FL assumes that Byzantine clients act independently, do not collude and
+use static, non-adaptive attacks; that the server is honest but curious; that
+the three committee nodes do not collude; and that no client drops out. It
+further assumes that masking keys are established using quantum-resistant
+cryptography and that a finite-state machine (FSM) simulation on a single
+machine is sufficient to monitor prototype latency.
 
 The project is further bounded by a fixed timeline; single-machine simulation via Flower's Virtual Client Engine and Ray; and reliance on existing cryptographic implementations (liboqs; an existing Rust secret-sharing crate via PyO3/maturin).
 
-Together, scope, assumptions and constraints set the project's limits and what a single student can deliver.
+The targets are provisional. Utility and attack outcomes will be compared with
+the pooled MLP and FedAvg baselines, with PR-AUC reported for the imbalanced
+fraud class. The Byzantine-client setting follows Fang et
+al.~\cite{fang_local_2020}; the latency and communication budgets draw on
+PQSF's timing results \cite{zhang_pqsf_2024} and ByzSecAgg's comparison with
+BREA \cite{so_byzantine-resilient_2021,jahani-nezhad_byzsecagg_2025}. Their
+suitability will be tested experimentally.
 
-SMART objectives:
+\textbf{SMART objectives:}
+
+Autumn and Spring milestones below refer to project weeks counted from the
+start of each term; they are planning targets based on module deadlines.
 
 \begin{enumerate}
-\item By Autumn 12, build a standard, undefended FedAvg pipeline on IEEE-CIS across 10 Dirichlet-partitioned institutions, reaching AUC-ROC $\geq$90\% on a held-out test set.
-\item By Autumn 15, implement sign-flipping, label-flipping and backdoor attacks, each reducing undefended FedAvg's AUC-ROC below its no-attack value at up to 20\% malicious clients.
-\item By Spring 2, integrate ML-KEM-768 pairwise masking, ML-DSA-65 signing and Shamir secret sharing across a three-node committee, verified by the server recovering the exact sum over the participating set and never an individual update, within the Latency ($\leq$200 ms) and Expansion Ratio ($\leq$3$\times$) targets.
-\item By Spring 6, verify that the committee's secret-shared pairwise sketch distances match plaintext-computed distances within floating-point tolerance, then implement the distance-based baselines, Krum and MultiKrum, on the reconstructed matrix and measure Defence Recall ($\geq$90\%) at up to 20\% malicious clients.
-\item In Spring 7--8, implement the intended defence, spectral clustering, and measure it against those baselines through the five-configuration ablation, requiring all five target metrics to hold simultaneously across the full malicious-fraction sweep.
+\item By Autumn project week 12, train a pooled MLP and build an undefended
+FedAvg pipeline on IEEE-CIS across 10 Dirichlet-partitioned institutions.
+Compare held-out AUC-ROC and PR-AUC, using 90\% AUC-ROC as a provisional target.
+\item By Autumn project week 15, implement sign-flipping, label-flipping and
+backdoor attacks. Measure their effects on AUC-ROC and ASR relative to
+no-attack FedAvg at up to 20\% malicious clients.
+\item By Spring project week 2, integrate ML-KEM-768 pairwise masking,
+ML-DSA-65 signing, AES-256-GCM transport and Shamir secret sharing across a
+three-node committee.
+Verify exact recovery of the participating clients' sum without revealing an
+individual update, and compare latency and expansion with masking-only FL.
+\item By Spring project week 6, check secret-shared sketch distances against
+plaintext distances within floating-point tolerance. Evaluate Krum,
+MultiKrum and trimmed mean, measuring defence recall at up to 20\% malicious
+clients against a provisional 90\% target.
+\item During Spring project weeks 7--8, implement spectral clustering and
+compare it with the other defences in a five-configuration ablation. Assess
+the five target metrics across the malicious-fraction sweep, then repeat the
+utility comparison on Vietnam Cashless Transactions 2026 as a
+schema-generalisation probe.
 \end{enumerate}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% State-of-The-Art %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \chapter{State of The Art (about 1200 words)}
 \label{state}
+
+Six influential studies inform AQ-FL's design. This literature review follows
+a concept-centred funnel approach, progressing from foundational federated
+learning and statistical heterogeneity to Byzantine threats, secure
+aggregation and post-quantum security. Each study is critically assessed
+against AQ-FL's requirements to identify its strengths, limitations and
+architectural relevance.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{|p{0.25\textwidth}|c|c|c|c|c|}
+    \hline
+    \textbf{Scientific reference} & \shortstack{\textbf{FL \&}\\\textbf{non-IID}} &
+    \shortstack{\textbf{Byzantine}\\\textbf{resilience}} &
+    \shortstack{\textbf{Update}\\\textbf{confidentiality}} &
+    \shortstack{\textbf{Quantum}\\\textbf{resistance}} &
+    \textbf{Efficiency} \\ \hline
+    Arbaoui et al.~\cite{arbaoui_federated_2024} & $\bullet$ & $\odot$ & $\odot$ & $\circ$ & $\odot$ \\ \hline
+    Li et al.~\cite{li_experimental_2024} & $\bullet$ & $\bullet$ & $\circ$ & $\circ$ & $\odot$ \\ \hline
+    So et al. (BREA)~\cite{so_byzantine-resilient_2021} & $\odot$ & $\bullet$ & $\bullet$ & $\circ$ & $\odot$ \\ \hline
+    Jahani-Nezhad et al. (ByzSecAgg)~\cite{jahani-nezhad_byzsecagg_2025} & $\odot$ & $\bullet$ & $\bullet$ & $\circ$ & $\bullet$ \\ \hline
+    Fang et al.~\cite{fang_local_2020} & $\odot$ & $\bullet$ & $\circ$ & $\circ$ & $\circ$ \\ \hline
+    Zhang et al. (PQSF)~\cite{zhang_pqsf_2024} & $\odot$ & $\circ$ & $\bullet$ & $\bullet$ & $\bullet$ \\ \hline
+    \textbf{Proposed AQ-FL} & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ \\ \hline
+  \end{tabular}
+  \par\smallskip
+  \footnotesize Legend: $\bullet$ Primary focus; $\odot$ Secondary consideration;
+  $\circ$ Not a substantive focus.
+  \renewcommand{\thetable}{\arabic{chapter}}
+  \caption{Thematic coverage of the selected scientific literature against AQ-FL's research requirements.}
+  \label{tab:thematic-coverage}
+\end{table}
 
 Discuss the work of others in the same area as your project. Show critical
 awareness of what others have done, and how you hope to extend or complement
@@ -128,12 +252,12 @@ Avoid copying from sources. Use verbatim quotations sparingly and correctly:
 Use quotation marks and cite the source.
 
 Give references to other work by using citations like
-\cite{Ji-Turner-1999c}. Use the \textit{{\bs}cite} command to cite references.
-Books \cite{Greene-Williams-1997}, standards \cite{ISO-8807}, reports
-\cite{Jacobson-Andersen-1997}, journal articles \cite{Turner-2007a}, conference
-papers \cite{Ji-Turner-1999c}, and web pages \cite{CSM-research-page} are
-conventionally presented in slightly different ways. If a web page does not
-have a date, you should give the date on which you accessed it.
+\cite{arbaoui_federated_2024}. The current references cover Byzantine
+aggregation \cite{li_experimental_2024}, secure federated learning
+\cite{so_byzantine-resilient_2021,jahani-nezhad_byzsecagg_2025}, poisoning
+attacks \cite{fang_local_2020}, post-quantum federated learning
+\cite{zhang_pqsf_2024}, and the post-quantum transition
+\cite{moody_transition_2026}.
 \textbf{Observe that all references should have a hyperlink to the work,
   as can be observed in the bibliography below.}
 
@@ -238,7 +362,7 @@ You can present the plan as a table, or as list of tasks and deliverables
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Citations %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\bibliographystyle{abbrv}
-\bibliography{outline}
+\bibliographystyle{unsrt}
+\bibliography{AQ-FL_dissertation_outline}
 
 \end{document}

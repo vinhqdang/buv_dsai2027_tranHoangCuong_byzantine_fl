@@ -1,38 +1,38 @@
 \begin{thebibliography}{1}
 
-\bibitem{Greene-Williams-1997}
-D.~Greene and P.~C. Williams.
-\newblock {\em Linear Accelerators for Radiation Therapy}.
-\newblock IOP Publishing Ltd., Bristol and Philadelphia, 1997.
-\newblock Link: {\url{https://doi.org/10.1201/9780429246562}}.
+\bibitem{arbaoui_federated_2024}
+Meriem Arbaoui, Mohamed-el-Amine Brahmia, Abdellatif Rahmoun, and Mourad Zghal.
+\newblock Federated {Learning} {Survey}: {A} {Multi}-{Level} {Taxonomy} of {Aggregation} {Techniques}, {Experimental} {Insights}, and {Future} {Frontiers}.
+\newblock {\em ACM Transactions on Intelligent Systems and Technology}, 15(6):113:1--113:69, 2024.
 
-\bibitem{ISO-8807}
-ISO/IEC.
-\newblock {\em Information Processing Systems -- Open Systems Interconnection -- {LOTOS} -- A Formal Description Technique based on the Temporal Ordering of Observational Behaviour}.
-\newblock ISO/IEC 8807. International Organization for Standardization, Geneva, Switzerland, 1989.
-\newblock Link: {\url{https://www.iso.org/standard/16258.html}}.
+\bibitem{li_experimental_2024}
+Shenghui Li, Edith C.-H. Ngai, and Thiemo Voigt.
+\newblock An {Experimental} {Study} of {Byzantine}-{Robust} {Aggregation} {Schemes} in {Federated} {Learning}.
+\newblock {\em IEEE Transactions on Big Data}, 10(6):975--988, December 2024.
 
-\bibitem{Jacobson-Andersen-1997}
-J.~Jacobson and O.~Andersen.
-\newblock Software controlled medical devices.
-\newblock Technical Report SP-Rapport 1997:11, European Network of Clubs for Reliability and Safety of Software, Apr. 1997.
-\newblock ISBN 91-7848-669-6. Link: {\url{https://www.diva-portal.org/smash/get/diva2:962037/FULLTEXT01.pdf}}.
+\bibitem{so_byzantine-resilient_2021}
+J.~So, B.~Güler, and A.~S. Avestimehr.
+\newblock Byzantine-{Resilient} {Secure} {Federated} {Learning}.
+\newblock {\em IEEE Journal on Selected Areas in Communications}, 39(7):2168--2181, July 2021.
 
-\bibitem{Ji-Turner-1999c}
-{Ji He} and K.~J. Turner.
-\newblock Specification and verification of synchronous hardware using {LOTOS}.
-\newblock In J.~Wu, S.~T. Chanson, and Q.~Gao, editors, {\em Proc.\ Formal Methods for Protocol Engineering and Distributed Systems (FORTE XII/PSTV XIX)}, pages 295--312, London, UK, Oct. 1999. Kluwer Academic Publishers.
-\newblock Link: {\url{https://doi.org/10.1007/978-0-387-35578-8_17}}.
+\bibitem{jahani-nezhad_byzsecagg_2025}
+Tayyebeh Jahani-Nezhad, Mohammad~Ali Maddah-Ali, and Giuseppe Caire.
+\newblock {ByzSecAgg}: {A} {Byzantine}-{Resistant} {Secure} {Aggregation} {Scheme} for {Federated} {Learning} {Based} on {Coded} {Computing} and {Vector} {Commitment}.
+\newblock {\em IEEE Transactions on Information Theory}, 71(8):6410--6424, August 2025.
 
-\bibitem{CSM-research-page}
-U.~of~Stirling.
-\newblock Computing science and mathematics research home page.
-\newblock \url{https://www.cs.stir.ac.uk/research/} (accessed Sep 29, 2025).
+\bibitem{fang_local_2020}
+Minghong Fang, Xiaoyu Cao, Jinyuan Jia, and Neil Gong.
+\newblock Local {Model} {Poisoning} {Attacks} to {Byzantine}-{Robust} {Federated} {Learning}.
+\newblock In {\em 29th {USENIX} {Security} {Symposium} ({USENIX} {Security} 20)}, pages 1605--1622. USENIX Association, August 2020.
 
-\bibitem{Turner-2007a}
-K.~J. Turner.
-\newblock Representing and analysing composed web services using {Cress}.
-\newblock {\em Network and Computer Applications}, 30(2):541--562, Apr. 2007.
-\newblock Link: {\url{https://doi.org/10.1016/j.jnca.2006.02.001}}.
+\bibitem{zhang_pqsf_2024}
+Xia Zhang, Haitao Deng, Rui Wu, Jingjing Ren, and Yongjun Ren.
+\newblock {PQSF}: {Post}-{Quantum} {Secure} {Privacy}-{Preserving} {Federated} {Learning}.
+\newblock {\em Scientific Reports}, 14(1):23553, October 2024.
+
+\bibitem{moody_transition_2026}
+Dustin Moody, Ray Perlner, Andrew Regenscheid, Angela Robinson, and David Cooper.
+\newblock Transition to {Post}-{Quantum} {Cryptography} {Standards}.
+\newblock {NIST} {Internal} {Report} 8547, National Institute of Standards and Technology, Gaithersburg, MD, October 2026.
 
 \end{thebibliography}
