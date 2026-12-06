@@ -161,7 +161,11 @@ The project is further bounded by a fixed timeline; single-machine simulation vi
 
 The targets are provisional. Utility and attack outcomes will be compared with
 the pooled MLP and FedAvg baselines, with PR-AUC reported for the imbalanced
-fraud class. The Byzantine-client setting follows Fang et
+fraud class. The pooled MLP's configuration was optimised through validation
+experiments on hyperparameters and class-imbalance losses for each dataset,
+and on feature engineering for IEEE-CIS. This project assumes that each
+client's local training uses the same configuration to ensure a fair
+comparison. The Byzantine-client setting follows Fang et
 al.~\cite{fang_local_2020}; the latency and communication budgets draw on
 PQSF's timing results \cite{zhang_pqsf_2024} and ByzSecAgg's comparison with
 BREA \cite{so_byzantine-resilient_2021,jahani-nezhad_byzsecagg_2025}. Their
