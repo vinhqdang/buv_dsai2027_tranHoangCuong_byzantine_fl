@@ -1,62 +1,62 @@
 # Fraud-detection metrics
 
-Fraud is the **positive** class (`1`); legitimate transactions are the negative class (`0`). At a chosen threshold, a transaction is flagged as fraud when its predicted fraud score meets or exceeds that threshold.
+Fraud is the positive class (`1`); legitimate transactions are negative (`0`). A score at or above the selected threshold is classified as fraud.
 
 ## Confusion matrix
 
-| Actual class ↓ / Predicted class → | Legitimate | Fraud |
+| Actual / predicted | Legitimate | Fraud |
 |---|---|---|
 | **Legitimate** | **TN** — correctly accepted | **FP** — false alert |
 | **Fraud** | **FN** — missed fraud | **TP** — detected fraud |
 
-## Metrics at a chosen threshold
+## Threshold-based metrics
 
-| Metric | Formula | Objective | Meaning |
+| Metric | Formula | Goal | Meaning |
 |---|---|:---:|---|
-| Precision | $\frac{TP}{TP+FP}$ | ↑ | Share of fraud alerts that are correct. |
-| Recall (TPR) | $\frac{TP}{TP+FN}$ | ↑ | Share of actual fraud detected. |
+| Precision | $\frac{TP}{TP+FP}$ | ↑ | Fraction of fraud alerts that are correct. |
+| Recall (TPR) | $\frac{TP}{TP+FN}$ | ↑ | Fraction of fraud detected. |
 | F1-score | $\frac{2TP}{2TP+FP+FN}$ | ↑ | Harmonic mean of precision and recall. |
-| Accuracy | $\frac{TP+TN}{TP+TN+FP+FN}$ | ↑ | Share of all predictions correct; can hide missed fraud. |
-| Specificity (TNR) | $\frac{TN}{TN+FP}$ | ↑ | Share of legitimate transactions accepted. |
-| False positive rate (FPR) | $\frac{FP}{FP+TN}$ | ↓ | Share of legitimate transactions falsely flagged; $1-\mathrm{TNR}$. |
-| False negative rate (FNR) | $\frac{FN}{FN+TP}$ | ↓ | Share of fraud missed; $1-\mathrm{TPR}$. |
-| Balanced accuracy | $\frac{TPR+TNR}{2}$ | ↑ | Mean detection rate across both classes. |
+| Accuracy | $\frac{TP+TN}{TP+TN+FP+FN}$ | ↑ | Fraction of all predictions correct. |
+| Specificity (TNR) | $\frac{TN}{TN+FP}$ | ↑ | Fraction of legitimate transactions accepted. |
+| False positive rate (FPR) | $\frac{FP}{FP+TN}$ | ↓ | Fraction of legitimate transactions flagged. |
+| False negative rate (FNR) | $\frac{FN}{FN+TP}$ | ↓ | Fraction of fraud missed; $1-\mathrm{TPR}$. |
+| Balanced accuracy | $\frac{\mathrm{TPR}+\mathrm{TNR}}{2}$ | ↑ | Mean recall across both classes. |
 
-These values depend on the decision threshold. Choose it on validation data, then report test results at that fixed threshold.
+Choose the classification threshold on validation data and use it for test evaluation.
 
 ## Metrics across thresholds
 
-| Metric | Formula | Objective | Meaning |
+| Metric | Formula | Goal | Meaning |
 |---|---|:---:|---|
-| AUC-ROC | $\int_0^1 TPR(FPR)\,d(FPR)$ | ↑ | Ranking of fraud above legitimate transactions across thresholds; $0.5$ is random ranking. |
-| Average Precision (AP) | $\sum_{i=1}^{n}(R_i-R_{i-1})P_i$ | ↑ | Precision–recall summary weighted by gains in recall. |
-| PR-AUC (trapezoidal) | $\sum_{i=1}^{n}(R_i-R_{i-1})\frac{P_i+P_{i-1}}{2}$ | ↑ | Interpolated area under the precision–recall curve. |
+| AUC-ROC | $\int_0^1 \mathrm{TPR}(\mathrm{FPR})\,d(\mathrm{FPR})$ | ↑ | Fraud-ranking performance across thresholds; 0.5 is random ranking. |
+| Average Precision (AP) | $\sum_{i=1}^{n}(R_i-R_{i-1})P_i$ | ↑ | Precision–recall summary weighted by recall gains. |
+| Trapezoidal PR-AUC | $\sum_{i=1}^{n}(R_i-R_{i-1})\frac{P_i+P_{i-1}}{2}$ | ↑ | Trapezoidal area under the precision–recall curve. |
 
-Here $P_i$ and $R_i$ are precision and recall at threshold $i$, ordered by increasing recall. Calculate all three from **fraud scores**, not hard class predictions. ROC-AUC can look strong despite poor alert precision when fraud is rare. AP and trapezoidal PR-AUC can differ; random-ranking AP is approximately the fraud prevalence. Compare models on the same held-out dataset because prevalence differs between IEEE-CIS and the European dataset. The FedAvg notebook's `auc_pr` field uses `average_precision_score`, so it reports **AP**.
+$P_i$ and $R_i$ are precision and recall at threshold $i$, ordered by increasing recall. Calculate these metrics from fraud scores, not hard predictions. AP and trapezoidal PR-AUC use different calculations and can differ. With rare fraud, random-ranking AP is approximately the fraud prevalence. Compare models on the same dataset. In the FedAvg notebook, `auc_pr` is computed with `average_precision_score` and therefore reports AP.
 
 ## Computational efficiency
 
 | Metric | Formula | Unit |
 |---|---|---|
-| Total training time | $T_{\mathrm{train}}=t_{\mathrm{end}}-t_{\mathrm{start}}$ | s |
-| Average epoch duration | $\frac{T_{\mathrm{train}}}{E}$ | s/epoch |
-| Average inference latency | $\frac{T_{\mathrm{infer}}\times1000}{N}$ | ms/sample |
-| Inference throughput | $\frac{N}{T_{\mathrm{infer}}}$ | samples/s |
-| Training throughput | $\frac{N_{\mathrm{train}}\times E}{T_{\mathrm{train}}}$ | samples/s |
+| Training time | $T_{\mathrm{train}}=t_{\mathrm{end}}-t_{\mathrm{start}}$ | s |
+| Average epoch duration | $T_{\mathrm{train}}/E$ | s/epoch |
+| Average inference latency | $1000T_{\mathrm{infer}}/N$ | ms/sample |
+| Inference throughput | $N/T_{\mathrm{infer}}$ | samples/s |
+| Training throughput | $N_{\mathrm{train}}E/T_{\mathrm{train}}$ | samples/s |
 
-$E$ is the number of epochs, $N_{\mathrm{train}}$ the training-set size, $N$ the number of inference samples, and both $T$ values are measured in seconds. Training throughput assumes each epoch processes every training sample once.
+$E$ is epochs trained, $N_{\mathrm{train}}$ is the training-set size, $N$ is the number of inference samples, and time values are in seconds. Training throughput assumes each epoch processes the full training set.
 
-## Role in this project
+## Use in this project
 
-| Metric | Purpose |
+| Metric | Use |
 |---|---|
-| Average Precision | Primary hyperparameter-selection criterion. |
+| Average Precision | Primary hyperparameter-selection metric. |
 | AUC-ROC | Primary dissertation utility metric. |
-| PR-AUC | Supporting minority-class performance, if calculated separately from AP. |
+| PR-AUC | Supporting minority-class measure when calculated separately from AP. |
 | F1-score | Validation threshold selection. |
-| Precision and recall | Fraud-detection effectiveness at the chosen threshold. |
-| Parameter count | Architecture size and selection. |
+| Precision and recall | Fraud-alert performance at the selected threshold. |
+| Parameter count | Model complexity and selection. |
 | Training time | Computational efficiency. |
-| Standard deviation across runs | Training stability; report the metric and number of runs. |
+| Sample standard deviation | Variation across runs; report with the metric and run count. |
 
-Definitions of [ROC-AUC](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.roc_auc_score.html) and [AP versus interpolated PR-AUC](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.average_precision_score.html) follow scikit-learn's metric documentation.
+Metric definitions follow scikit-learn: [ROC-AUC](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.roc_auc_score.html) and [Average Precision](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.average_precision_score.html).
