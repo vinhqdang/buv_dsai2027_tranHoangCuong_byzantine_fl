@@ -222,7 +222,7 @@ For example, if validation AP is highest at epoch 7 and does not improve in epoc
 
 E6 initially trains the selected configuration for up to 50 epochs. If its best checkpoint occurs within the final five epochs, training can continue for up to 100 epochs in total.
 
-## 13. How does the notebook select a model?
+## 13. How did we select a model?
 
 The `choose_compact()` function applies a tolerance-based rule:
 
@@ -253,23 +253,23 @@ Three seeds give a preliminary view of stability; they do not prove statistical 
 
 ## 15. Results
 
-The following are **validation results** from the notebook's saved three-seed confirmation. They are not held-out test results.
+The following are **validation results** from the notebook's current saved three-seed confirmation. They are not held-out test results. This run used CUDA on an NVIDIA GeForce RTX 5070 Ti Laptop GPU (PyTorch 2.15.0+cu134).
 
 ### Selected configurations
 
 | Hyperparameter | IEEE-CIS | European ULB |
 | --- | --- | --- |
 | Input features | 513 | 29 |
-| Hidden layers | 448 → 448 → 256 | 128 → 64 |
+| Hidden layers | 128 → 64 | 128 → 64 |
 | Output neurons | 1 | 1 |
 | Activation | ReLU | ReLU |
-| Dropout | 0.4 | 0.3 |
+| Dropout | 0.3 | 0.3 |
 | Optimiser | Adam | Adam |
 | Learning rate | 0.001 | 0.001 |
 | Batch size | 1,024 | 1,024 |
 | Loss | Focal loss, $\beta=2$ | Weighted BCE, $\gamma=1$ |
 | Weight decay | 0 | 0 |
-| Confirmation epoch cap | 23 | 8 |
+| Confirmation epoch cap | 25 | 8 |
 | Early stopping patience | 5 | 5 |
 | Random seeds | 0, 1, 2 | 0, 1, 2 |
 | Checkpoint selection | Best validation AP | Best validation AP |
@@ -280,32 +280,32 @@ Values are means across three seeds; standard deviations are shown where reporte
 
 | Metric | IEEE-CIS | European ULB |
 | --- | ---: | ---: |
-| AUC-ROC | 0.8779 ± 0.0057 | 0.9598 ± 0.0097 |
-| Average Precision | 0.5287 ± 0.0041 | 0.8224 ± 0.0139 |
-| PR-AUC (trapezoidal) | 0.5286 ± 0.0041 | 0.8219 ± 0.0138 |
-| F1-score | 0.5215 | 0.8615 |
-| Precision | 0.6031 ± 0.0417 | 0.9667 ± 0.0289 |
-| Recall | 0.4603 ± 0.0070 | 0.7778 ± 0.0241 |
-| False positive rate | 1.1092% | 0.0029% |
-| False negative rate | 53.9702% | 22.2222% |
+| AUC-ROC | 0.8806 ± 0.0029 | 0.9590 ± 0.0046 |
+| Average Precision | 0.5189 ± 0.0084 | 0.8158 ± 0.0098 |
+| PR-AUC (trapezoidal) | 0.5188 ± 0.0084 | 0.8153 ± 0.0097 |
+| F1-score | 0.5175 | 0.8615 |
+| Precision | 0.6329 ± 0.0356 | 0.9667 ± 0.0289 |
+| Recall | 0.4383 ± 0.0086 | 0.7778 ± 0.0241 |
+| False positive rate | 0.9293% ± 0.1531% | 0.0029% ± 0.0025% |
+| False negative rate | 56.1669% ± 0.8572% | 22.2222% ± 2.4056% |
 
 ### Model complexity
 
 | Metric | IEEE-CIS | European ULB |
 | --- | ---: | ---: |
 | Reference parameters | 546,625 | 329,793 |
-| Selected parameters | 546,625 | 12,161 |
-| Parameter reduction | 0% | 96.31% |
-| Float32 model size | 2.1865 MB | 0.0486 MB |
-| Estimated 64-bit encoded update | 4.3730 MB | 0.0973 MB |
+| Selected parameters | 74,113 | 12,161 |
+| Parameter reduction | 86.44% | 96.31% |
+| Float32 model size | 0.2965 MB | 0.0486 MB |
+| Estimated 64-bit encoded update | 0.5929 MB | 0.0973 MB |
 
 ### AP compared with the reference
 
 | Metric | IEEE-CIS | European ULB |
 | --- | ---: | ---: |
-| Reference AP (one run) | 0.5135 | 0.8211 |
-| Selected mean AP (three seeds) | 0.5287 | 0.8224 |
-| Absolute difference | +0.0152 | +0.0013 |
-| Relative difference | +2.96% | +0.15% |
+| Reference AP (one run) | 0.5046 | 0.8195 |
+| Selected mean AP (three seeds) | 0.5189 | 0.8158 |
+| Absolute difference | +0.0143 | −0.0037 |
+| Relative difference | +2.83% | −0.45% |
 
 The reference uses one run while the selected result averages three seeds, so these differences are descriptive rather than a matched-seed estimate of improvement.
