@@ -1,38 +1,63 @@
-\begin{thebibliography}{1}
+\begin{thebibliography}{10}
 
 \bibitem{arbaoui_federated_2024}
 Meriem Arbaoui, Mohamed-el-Amine Brahmia, Abdellatif Rahmoun, and Mourad Zghal.
 \newblock Federated {Learning} {Survey}: {A} {Multi}-{Level} {Taxonomy} of {Aggregation} {Techniques}, {Experimental} {Insights}, and {Future} {Frontiers}.
 \newblock {\em ACM Transactions on Intelligent Systems and Technology}, 15(6):113:1--113:69, 2024.
+\newblock \url{https://doi.org/10.1145/3678182}.
 
 \bibitem{li_experimental_2024}
 Shenghui Li, Edith C.-H. Ngai, and Thiemo Voigt.
 \newblock An {Experimental} {Study} of {Byzantine}-{Robust} {Aggregation} {Schemes} in {Federated} {Learning}.
 \newblock {\em IEEE Transactions on Big Data}, 10(6):975--988, December 2024.
-
-\bibitem{so_byzantine-resilient_2021}
-J.~So, B.~Güler, and A.~S. Avestimehr.
-\newblock Byzantine-{Resilient} {Secure} {Federated} {Learning}.
-\newblock {\em IEEE Journal on Selected Areas in Communications}, 39(7):2168--2181, July 2021.
-
-\bibitem{jahani-nezhad_byzsecagg_2025}
-Tayyebeh Jahani-Nezhad, Mohammad~Ali Maddah-Ali, and Giuseppe Caire.
-\newblock {ByzSecAgg}: {A} {Byzantine}-{Resistant} {Secure} {Aggregation} {Scheme} for {Federated} {Learning} {Based} on {Coded} {Computing} and {Vector} {Commitment}.
-\newblock {\em IEEE Transactions on Information Theory}, 71(8):6410--6424, August 2025.
+\newblock \url{https://doi.org/10.1109/TBDATA.2023.3237397}.
 
 \bibitem{fang_local_2020}
 Minghong Fang, Xiaoyu Cao, Jinyuan Jia, and Neil Gong.
 \newblock Local {Model} {Poisoning} {Attacks} to {Byzantine}-{Robust} {Federated} {Learning}.
 \newblock In {\em 29th {USENIX} {Security} {Symposium} ({USENIX} {Security} 20)}, pages 1605--1622. USENIX Association, August 2020.
+\newblock \url{https://www.usenix.org/conference/usenixsecurity20/presentation/fang}.
 
-\bibitem{zhang_pqsf_2024}
-Xia Zhang, Haitao Deng, Rui Wu, Jingjing Ren, and Yongjun Ren.
-\newblock {PQSF}: {Post}-{Quantum} {Secure} {Privacy}-{Preserving} {Federated} {Learning}.
-\newblock {\em Scientific Reports}, 14(1):23553, October 2024.
+\bibitem{so_byzantine-resilient_2021}
+Jinhyun So, Ba{\c{s}}ak G{\"u}ler, and A.~Salman Avestimehr.
+\newblock Byzantine-{Resilient} {Secure} {Federated} {Learning}.
+\newblock {\em IEEE Journal on Selected Areas in Communications}, 39(7):2168--2181, July 2021.
+\newblock \url{https://doi.org/10.1109/JSAC.2020.3041404}.
 
 \bibitem{moody_transition_2026}
 Dustin Moody, Ray Perlner, Andrew Regenscheid, Angela Robinson, and David Cooper.
 \newblock Transition to {Post}-{Quantum} {Cryptography} {Standards}.
 \newblock {NIST} {Internal} {Report} 8547, National Institute of Standards and Technology, Gaithersburg, MD, October 2026.
+\newblock \url{https://csrc.nist.gov/pubs/ir/8547/final}.
+
+\bibitem{zhang_pqsf_2024}
+Xia Zhang, Haitao Deng, Rui Wu, Jingjing Ren, and Yongjun Ren.
+\newblock {PQSF}: {Post}-{Quantum} {Secure} {Privacy}-{Preserving} {Federated} {Learning}.
+\newblock {\em Scientific Reports}, 14(1):23553, October 2024.
+\newblock \url{https://doi.org/10.1038/s41598-024-74377-6}.
+
+\bibitem{jahani-nezhad_byzsecagg_2025}
+Tayyebeh Jahani-Nezhad, Mohammad~Ali Maddah-Ali, and Giuseppe Caire.
+\newblock {ByzSecAgg}: {A} {Byzantine}-{Resistant} {Secure} {Aggregation} {Scheme} for {Federated} {Learning} {Based} on {Coded} {Computing} and {Vector} {Commitment}.
+\newblock {\em IEEE Transactions on Information Theory}, 71(8):6410--6424, August 2025.
+\newblock \url{https://doi.org/10.1109/TIT.2025.3577019}.
+
+\bibitem{ieee_cis_dataset_2019}
+{IEEE Computational Intelligence Society}.
+\newblock {IEEE-CIS Fraud Detection}.
+\newblock Kaggle competition dataset, 2019.
+\newblock Data provided by Vesta Corporation. Accessed 7 December 2026. \url{https://www.kaggle.com/competitions/ieee-fraud-detection/data}.
+
+\bibitem{ulb_creditcard_dataset}
+{Machine Learning Group of ULB}.
+\newblock {Credit Card Fraud Detection}.
+\newblock Kaggle dataset.
+\newblock Collected and analysed in collaboration with Worldline. Accessed 7 December 2026. \url{https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud}.
+
+\bibitem{nist_sematech_ofat}
+{NIST/SEMATECH}.
+\newblock {One Variable at a Time}.
+\newblock e-Handbook of Statistical Methods.
+\newblock Accessed 7 December 2026. \url{https://www.itl.nist.gov/div898/handbook/pri/section2/pri212.htm}.
 
 \end{thebibliography}
