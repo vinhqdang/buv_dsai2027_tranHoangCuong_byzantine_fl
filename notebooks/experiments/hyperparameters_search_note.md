@@ -68,9 +68,7 @@ The positive-class weight uses training labels. The compared losses are unweight
 | 0.5 | 5.24 | 22.82 |
 | 1 | 27.45 | 520.78 |
 
-For focal loss, $p_t$ is the model's probability for the true class. It gives difficult examples more influence. The plot illustrates the loss for a fraudulent transaction.
-
-![BCE and focal loss for a fraudulent transaction](focal_loss_comparison.png)
+For focal loss, $p_t$ is the model's probability for the true class. It gives difficult examples more influence.
 
 E3 compares SGD with momentum at learning rates 0.01 and 0.1, and Adam at 0.0001 and 0.001. Gradient descent updates parameters as $\theta_{t+1}=\theta_t-\eta\nabla_\theta\mathcal{L}$; Adam adapts update size using first- and second-moment estimates.
 
