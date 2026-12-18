@@ -44,6 +44,8 @@ AB3 ranks first by mean validation AUC-ROC, followed by Average Precision. It re
 
 The notebook contains individual seed results, construction and training times, a sequential comparison figure and an ablation figure. AB3 is the selected representation for subsequent validation-led experiments.
 
+**G2 and G4 cannot be carried over to FedAvg due to its conflict with the privacy nature of federated G1 was not included because it did not include accuracy significantly**
+
 ## 5. References
 
 1. McDonald, C. and Deotte, C. (2021). [Leveraging Machine Learning to Detect Fraud: Tips to Developing a Winning Kaggle Solution](https://developer.nvidia.com/blog/leveraging-machine-learning-to-detect-fraud-tips-to-developing-a-winning-kaggle-solution/). *NVIDIA Technical Blog*.

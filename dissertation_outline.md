@@ -224,13 +224,13 @@ The MLP was selected through a greedy sequential search that changed one hyperpa
 
 *Table 3.2. Selected MLP settings. Search-stage exploratory runs were capped at 15 epochs; the duration check allowed up to 50. The IEEE-CIS search confirmation used 513 inputs, while its final baseline uses the 452-input representation retained after correlation filtering. The ULB baseline uses 29 inputs.*
 
-With the MLP fixed, I tested feature engineering and selection on IEEE-CIS. The combined engineered features changed validation AP by only +0.0004, below the 0.005 retention criterion, so I did not retain them. Correlation filtering at 0.95 reduced the input from 513 to 452 features and the model from 74,113 to 66,305 parameters. Across three seeds, validation AUC-ROC rose from 0.8776 to 0.8850, while AP fell from 0.5163 to 0.5124. I retained the smaller representation because it moved AUC-ROC towards the 0.90 target and reduced model size, while noting the AP trade-off.
+With the MLP fixed, I tested feature engineering and selection on IEEE-CIS. The combined engineered features changed validation AP by only +0.0004, below the 0.005 retention criterion. The cyclical G1 features also did not materially improve accuracy, so I excluded engineered features from C0 and C1. Correlation filtering at 0.95 reduced the input from 513 to 452 features and the model from 74,113 to 66,305 parameters. Across three seeds, validation AUC-ROC rose from 0.8776 to 0.8850, while AP fell from 0.5163 to 0.5124. I retained the smaller FS2 representation because it moved AUC-ROC towards the 0.90 target and reduced model size. The final C0 and C1 baselines use these 452 inputs with DP2 preprocessing.
 
-The selected IEEE-CIS pipeline applies RobustScaler to 43 quantitative features and StandardScaler to the other numerical features. Across three seeds, mean validation AUC-ROC rose from 0.8850 to 0.8940 and AP from 0.5124 to 0.5363; median imputation and categorical encoding remained unchanged. ULB has no missing values or categorical features, so its 29 numerical inputs were scaled. These pipelines were fixed for the baseline experiments.
+The final IEEE-CIS pipeline (DP2) uses median imputation and most-frequent categorical imputation, QuantileTransformer with normal output for 43 quantitative features, and StandardScaler for the remaining 296 numerical features. Transformations are fitted on training data and kept fixed for C0 and C1. European ULB has 29 numerical inputs, scaled using training data.
 
 ## 3.3 Centralised MLP Baseline (C0)
 
-C0 is the pooled-data reference for utility and efficiency. For each seed, training stopped after five epochs without improved validation AP and restored the best checkpoint. Validation F1 set the classification threshold before test scoring. Epoch caps were 25 for IEEE-CIS and eight for ULB; the runs completed 10, 23 and 12 epochs for IEEE-CIS, and 8, 6 and 8 for ULB (seeds 0, 1 and 2).
+C0 is the pooled-data reference for utility and efficiency. For each seed, training stopped after five epochs without improved validation AP and restored the best checkpoint. Validation F1 set the classification threshold before test scoring. Epoch caps were 25 for IEEE-CIS and eight for ULB; the runs completed 17, 17 and 18 epochs for IEEE-CIS, and 8, 6 and 8 for ULB (seeds 0, 1 and 2).
 
 ![Centralised MLP architecture](../figures/C0_MLP_Model.drawio.svg)
 
@@ -240,26 +240,26 @@ Table 3.3 reports mean results and sample standard deviations across seeds 0, 1 
 
 | Metric | Dataset | Training | Validation | Test |
 |---|---|---:|---:|---:|
-| AUC-ROC | IEEE-CIS | 0.9329 ± 0.0192 | 0.8940 ± 0.0048 | 0.8558 ± 0.0125 |
+| AUC-ROC | IEEE-CIS | 0.9463 ± 0.0012 | 0.8883 ± 0.0062 | 0.8536 ± 0.0015 |
 | AUC-ROC | European ULB | 0.9895 ± 0.0102 | 0.9590 ± 0.0046 | 0.9826 ± 0.0060 |
-| Average Precision (AP) | IEEE-CIS | 0.6866 ± 0.0679 | 0.5363 ± 0.0056 | 0.4529 ± 0.0062 |
+| Average Precision (AP) | IEEE-CIS | 0.7392 ± 0.0055 | 0.5423 ± 0.0077 | 0.4641 ± 0.0035 |
 | Average Precision (AP) | European ULB | 0.7464 ± 0.0183 | 0.8158 ± 0.0098 | 0.8099 ± 0.0066 |
-| Trapezoidal PR-AUC | IEEE-CIS | 0.6867 ± 0.0680 | 0.5362 ± 0.0056 | 0.4528 ± 0.0062 |
+| Trapezoidal PR-AUC | IEEE-CIS | 0.7392 ± 0.0055 | 0.5422 ± 0.0077 | 0.4641 ± 0.0035 |
 | Trapezoidal PR-AUC | European ULB | 0.7806 ± 0.0286 | 0.8153 ± 0.0097 | 0.8096 ± 0.0066 |
-| Accuracy | IEEE-CIS | 0.9771 ± 0.0026 | 0.9711 ± 0.0019 | 0.9669 ± 0.0024 |
+| Accuracy | IEEE-CIS | 0.9802 ± 0.0009 | 0.9723 ± 0.0008 | 0.9670 ± 0.0013 |
 | Accuracy | European ULB | 0.9993 ± 0.0000 | 0.9997 ± 0.0000 | 0.9995 ± 0.0000 |
-| Precision | IEEE-CIS | 0.7188 ± 0.0351 | 0.6257 ± 0.0615 | 0.5308 ± 0.0523 |
+| Precision | IEEE-CIS | 0.7612 ± 0.0268 | 0.6436 ± 0.0221 | 0.5263 ± 0.0250 |
 | Precision | European ULB | 0.8274 ± 0.0117 | 0.9667 ± 0.0289 | 0.8909 ± 0.0469 |
-| Recall | IEEE-CIS | 0.5740 ± 0.0873 | 0.4549 ± 0.0338 | 0.3945 ± 0.0299 |
+| Recall | IEEE-CIS | 0.6381 ± 0.0097 | 0.4716 ± 0.0067 | 0.4270 ± 0.0131 |
 | Recall | European ULB | 0.8117 ± 0.0178 | 0.7778 ± 0.0241 | 0.7067 ± 0.0231 |
-| F1-score | IEEE-CIS | 0.6361 ± 0.0579 | 0.5242 ± 0.0020 | 0.4504 ± 0.0031 |
+| F1-score | IEEE-CIS | 0.6940 ± 0.0075 | 0.5441 ± 0.0037 | 0.4710 ± 0.0025 |
 | F1-score | European ULB | 0.8193 ± 0.0036 | 0.8615 ± 0.0037 | 0.7872 ± 0.0042 |
 
 *Table 3.3. C0 utility for the final 452-input IEEE-CIS and 29-input ULB models, reported as mean ± sample standard deviation across seeds 0, 1 and 2. Threshold-specific measures use the F1-maximising threshold selected on each seed's validation partition.*
 
-On IEEE-CIS, mean AUC-ROC fell from 0.8940 on validation to 0.8558 on the saved test partition, missing the provisional 0.90 target. ULB exceeded that target. At the validation-selected thresholds, IEEE-CIS detected 39.45% of fraud cases, compared with 70.67% for ULB. These recall figures show how much fraud remained undetected at the chosen operating thresholds.
+On IEEE-CIS, mean AUC-ROC fell from 0.8883 on validation to 0.8536 on the saved test partition, missing the 0.90 target. ULB exceeded that target. At the validation-selected thresholds, IEEE-CIS detected 42.70% of fraud cases, compared with 70.67% for ULB. These recall figures show how much fraud remained undetected at the chosen operating thresholds.
 
-The IEEE-CIS and ULB models have 66,305 and 12,161 trainable parameters. Their estimated 64-bit parameter payloads are 0.5304 MB and 0.0973 MB. Mean weight-update training times were 10.39 s and 2.27 s per seed; validation and protocol operations are excluded. Section 4 measures protocol messages and security computation.
+The IEEE-CIS and ULB models have 66,305 and 12,161 trainable parameters. Their estimated 64-bit parameter payloads are 0.5304 MB and 0.0973 MB. Mean model-training times were 21.14 s and 3.28 s per seed; validation and protocol operations are excluded. Section 4 measures protocol messages and security computation.
 
 ## 3.4 Federated Learning Foundation
 
@@ -271,21 +271,21 @@ Clean FedAvg (C1) was implemented with Flower and Ray for ten simulated clients,
 
 | Metric | IEEE-CIS IID | IEEE-CIS $\alpha=10$ | IEEE-CIS $\alpha=1$ | European ULB IID | European ULB $\alpha=10$ | European ULB $\alpha=1$ |
 |---|---:|---:|---:|---:|---:|---:|
-| AUC-ROC | 0.8607 $\pm$ 0.0006 | 0.8617 $\pm$ 0.0009 | 0.8577 $\pm$ 0.0004 | 0.9341 $\pm$ 0.0052 | 0.9286 $\pm$ 0.0019 | 0.8831 $\pm$ 0.0172 |
-| Average Precision (AP) | 0.4531 $\pm$ 0.0022 | 0.4509 $\pm$ 0.0012 | 0.4398 $\pm$ 0.0031 | 0.8064 $\pm$ 0.0152 | 0.8084 $\pm$ 0.0087 | 0.7547 $\pm$ 0.0028 |
-| Trapezoidal PR-AUC | 0.4531 $\pm$ 0.0022 | 0.4509 $\pm$ 0.0012 | 0.4398 $\pm$ 0.0031 | 0.8062 $\pm$ 0.0152 | 0.8082 $\pm$ 0.0087 | 0.7546 $\pm$ 0.0028 |
-| Accuracy | 0.9677 $\pm$ 0.0006 | 0.9669 $\pm$ 0.0006 | 0.9630 $\pm$ 0.0037 | 0.9996 $\pm$ 0.0000 | 0.9996 $\pm$ 0.0000 | 0.9995 $\pm$ 0.0000 |
-| Precision | 0.5445 $\pm$ 0.0146 | 0.5260 $\pm$ 0.0129 | 0.4649 $\pm$ 0.0589 | 0.9490 $\pm$ 0.0327 | 0.9234 $\pm$ 0.0240 | 0.8844 $\pm$ 0.0163 |
-| Recall | 0.3763 $\pm$ 0.0058 | 0.3839 $\pm$ 0.0041 | 0.4021 $\pm$ 0.0302 | 0.7333 $\pm$ 0.0000 | 0.7467 $\pm$ 0.0133 | 0.7467 $\pm$ 0.0000 |
-| F1-score | 0.4449 $\pm$ 0.0036 | 0.4437 $\pm$ 0.0019 | 0.4284 $\pm$ 0.0074 | 0.8272 $\pm$ 0.0124 | 0.8256 $\pm$ 0.0146 | 0.8097 $\pm$ 0.0068 |
+| AUC-ROC | 0.8639 $\pm$ 0.0016 | 0.8636 $\pm$ 0.0004 | 0.8622 $\pm$ 0.0015 | 0.9341 $\pm$ 0.0052 | 0.9286 $\pm$ 0.0019 | 0.8831 $\pm$ 0.0172 |
+| Average Precision (AP) | 0.4487 $\pm$ 0.0045 | 0.4481 $\pm$ 0.0025 | 0.4453 $\pm$ 0.0023 | 0.8064 $\pm$ 0.0152 | 0.8084 $\pm$ 0.0087 | 0.7547 $\pm$ 0.0028 |
+| Trapezoidal PR-AUC | 0.4486 $\pm$ 0.0045 | 0.4481 $\pm$ 0.0025 | 0.4453 $\pm$ 0.0023 | 0.8062 $\pm$ 0.0152 | 0.8082 $\pm$ 0.0087 | 0.7546 $\pm$ 0.0028 |
+| Accuracy | 0.9626 $\pm$ 0.0026 | 0.9641 $\pm$ 0.0014 | 0.9621 $\pm$ 0.0027 | 0.9996 $\pm$ 0.0000 | 0.9996 $\pm$ 0.0000 | 0.9995 $\pm$ 0.0000 |
+| Precision | 0.4555 $\pm$ 0.0325 | 0.4756 $\pm$ 0.0220 | 0.4490 $\pm$ 0.0376 | 0.9490 $\pm$ 0.0327 | 0.9234 $\pm$ 0.0240 | 0.8844 $\pm$ 0.0163 |
+| Recall | 0.4196 $\pm$ 0.0196 | 0.4057 $\pm$ 0.0106 | 0.4176 $\pm$ 0.0215 | 0.7333 $\pm$ 0.0000 | 0.7467 $\pm$ 0.0133 | 0.7467 $\pm$ 0.0000 |
+| F1-score | 0.4358 $\pm$ 0.0052 | 0.4375 $\pm$ 0.0042 | 0.4314 $\pm$ 0.0052 | 0.8272 $\pm$ 0.0124 | 0.8256 $\pm$ 0.0146 | 0.8097 $\pm$ 0.0068 |
 
 *Table 3.4. C1 test metrics for both datasets and all three client splits, reported as mean $\pm$ sample standard deviation across training seeds 0, 1 and 2. Threshold-specific measures use each run's validation-selected threshold; client assignments use partition seed 42.*
 
-The splits affected the datasets differently. IEEE-CIS AUC-ROC ranged from 0.8577 to 0.8617, while AP fell by 0.0133 from IID to $\alpha=1$. ULB AUC-ROC fell from 0.9341 under IID to 0.8831 at $\alpha=1$, below the 0.90 target, and AP fell from 0.8064 to 0.7547. Figure 3.4 shows slower validation improvement for ULB at $\alpha=1$. Allocation seed 42 was fixed, so these results do not measure variation across client allocations.
+The partition effect differs by dataset. IEEE-CIS AUC-ROC ranges from 0.8622 to 0.8639 and AP falls by 0.0034 from IID to $\alpha=1$. ULB AUC-ROC falls from 0.9341 under IID to 0.8831 at $\alpha=1$, below the 0.90 target, while AP falls from 0.8064 to 0.7547. Figure 3.4 shows that ULB's $\alpha=1$ validation curves remain below the other splits. Allocation seed 42 was fixed, so these results do not measure variation across client allocations.
 
-![European ULB FedAvg validation convergence](../figures/fedavg_ulb_convergence.png)
+![FedAvg validation convergence across both datasets](../figures/fedavg_dp2_convergence.png)
 
-*Figure 3.4. European ULB validation AUC-ROC and AP over communication rounds for clean FedAvg. Lines show three-seed means and shaded bands show the range across seeds; the plots come from the FedAvg baseline notebook.*
+*Figure 3.4. Validation AUC-ROC and AP over communication rounds for clean FedAvg: IEEE-CIS in the top row and European ULB in the bottom row. Lines show three-seed means; shaded bands show the range across seeds.*
 
 ## 3.5 Critical Evaluation and Current Progress
 
