@@ -1,4 +1,4 @@
-# Centralised MLP hyperparameter investigation
+# 01. Centralised MLP hyperparameter investigation
 
 ## 1. Objective
 

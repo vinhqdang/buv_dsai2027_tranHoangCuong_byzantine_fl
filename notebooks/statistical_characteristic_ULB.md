@@ -15,7 +15,7 @@ Training contains 732 repeated rows (0.36%). Eighteen are fraud, or 4.58% of all
 | Training | 205,061 | 393 | 0.192% | 520.78 |
 | Validation | 22,784 | 24 | 0.105% | 948.33 |
 
-A batch of 1,024 transactions contains two frauds on average, so legitimate transactions dominate an unweighted loss. Class weighting and focal loss rebalance this signal; the [hyperparameter search](hyperparameters_search_note.md) compares both. Validation holds 24 frauds, so each detection moves recall by 4.17 percentage points.
+A batch of 1,024 transactions contains two frauds on average, so legitimate transactions dominate an unweighted loss. Class weighting and focal loss rebalance this signal; the [hyperparameter search](01_hyperparameters_search_note.md) compares both. Validation holds 24 frauds, so each detection moves recall by 4.17 percentage points.
 
 ## 3. Unequal feature scales
 
@@ -56,7 +56,7 @@ Training covers the first 37.7 hours; validation covers the next three, when vol
 
 ## Data source
 
-Statistics come from the saved [European ULB EDA notebook](../european_creditcard_eda.ipynb); hourly values, `V17` limits and fraud correlations are read from its figures. The MLP result comes from the [hyperparameter search](hyperparameters_search_note.md).
+Statistics come from the saved [European ULB EDA notebook](../european_creditcard_eda.ipynb); hourly values, `V17` limits and fraud correlations are read from its figures. The MLP result comes from the [hyperparameter search](01_hyperparameters_search_note.md).
 
 ## References
 

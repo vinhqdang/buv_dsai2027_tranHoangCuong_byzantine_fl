@@ -6,7 +6,7 @@ Five characteristics define the IEEE-CIS data: structured missingness, class imb
 
 The transaction and identity tables join to 590,540 rows and 431 input features: 400 numerical and 31 categorical. Vesta engineered 339 of them (78.65%). The remainder comprise 14 counts (C), 15 time differences (D), nine match flags (M) and 54 other features.
 
-The V-features already encode rankings, counts and entity relations [1]. Adding further features brought little: the combined FE7 set raised mean validation AP by 0.0004 in the [feature-engineering study](feature_engineering_note.md).
+The V-features already encode rankings, counts and entity relations [1]. Adding further features brought little: the combined FE7 set raised mean validation AP by 0.0004 in the [feature-engineering study](02_feature_engineering_note.md).
 
 ## 2. Extensive, structured missingness
 
@@ -64,7 +64,7 @@ Individual V-features carry more linear signal, led by `V257` (absolute Pearson 
 
 Several features repeat the same information. `C1` and `C2` are almost perfectly correlated (Pearson close to 1), and `V2` and `V3` correlate at 0.75.
 
-Pearson filtering of the V-features at 0.95 removed 61 of 513 encoded inputs, leaving 452 inputs and 66,305 parameters. Across three seeds, this FS2 set raised mean AUC-ROC from 0.8776 to 0.8850, lowered mean AP from 0.5163 to 0.5124 and cut parameters by 10.54%. It passed the predefined selection criteria. See the [feature-selection results](feature_selection_note.md).
+Pearson filtering of the V-features at 0.95 removed 61 of 513 encoded inputs, leaving 452 inputs and 66,305 parameters. Across three seeds, this FS2 set raised mean AUC-ROC from 0.8776 to 0.8850, lowered mean AP from 0.5163 to 0.5124 and cut parameters by 10.54%. It passed the predefined selection criteria. See the [feature-selection results](03_feature_selection_note.md).
 
 ## 8. Temporal behaviour and distribution shift
 
@@ -74,7 +74,7 @@ Feature distributions shift modestly between training and validation: the KS sta
 
 ## Data source
 
-Statistics come from the saved [IEEE-CIS EDA notebook](../ieee_cis_audit_eda.ipynb); daily values and the feature correlations in Section 7 are read from its figures. Model results come from the [feature-engineering](feature_engineering_note.md) and [feature-selection](feature_selection_note.md) studies.
+Statistics come from the saved [IEEE-CIS EDA notebook](../ieee_cis_audit_eda.ipynb); daily values and the feature correlations in Section 7 are read from its figures. Model results come from the [feature-engineering](02_feature_engineering_note.md) and [feature-selection](03_feature_selection_note.md) studies.
 
 ## References
 
