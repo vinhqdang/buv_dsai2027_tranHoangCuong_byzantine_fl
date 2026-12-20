@@ -74,7 +74,7 @@ Feature distributions shift modestly between training and validation: the KS sta
 
 ## Data source
 
-Statistics come from the saved [IEEE-CIS EDA notebook](../ieee_cis_audit_eda.ipynb); daily values and the feature correlations in Section 7 are read from its figures. Model results come from the [feature-engineering](02_feature_engineering_note.md) and [feature-selection](03_feature_selection_note.md) studies.
+Statistics come from the saved [IEEE-CIS EDA notebook](../EDA_ieee_cis_audit_eda.ipynb); daily values and the feature correlations in Section 7 are read from its figures. Model results come from the [feature-engineering](02_feature_engineering_note.md) and [feature-selection](03_feature_selection_note.md) studies.
 
 ## References
 

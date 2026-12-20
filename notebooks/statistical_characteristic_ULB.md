@@ -56,7 +56,7 @@ Training covers the first 37.7 hours; validation covers the next three, when vol
 
 ## Data source
 
-Statistics come from the saved [European ULB EDA notebook](../european_creditcard_eda.ipynb); hourly values, `V17` limits and fraud correlations are read from its figures. The MLP result comes from the [hyperparameter search](01_hyperparameters_search_note.md).
+Statistics come from the saved [European ULB EDA notebook](../EDA_european_creditcard_eda.ipynb); hourly values, `V17` limits and fraud correlations are read from its figures. The MLP result comes from the [hyperparameter search](01_hyperparameters_search_note.md).
 
 ## References
 
