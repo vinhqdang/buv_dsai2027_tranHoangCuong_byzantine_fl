@@ -1,0 +1,7 @@
+dataset,partition,test_auc_roc_mean,test_auc_roc_std,test_average_precision_mean,test_average_precision_std,test_f1_mean,test_f1_std,test_precision_mean,test_precision_std,test_recall_mean,test_recall_std
+European ULB,1,0.9403,0.0040,0.8076,0.0099,0.8199,0.0041,0.9379,0.0233,0.7289,0.0204
+European ULB,10,0.9414,0.0038,0.8087,0.0085,0.8329,0.0089,0.9497,0.0263,0.7422,0.0204
+European ULB,IID,0.9370,0.0066,0.8085,0.0134,0.8260,0.0080,0.9388,0.0319,0.7378,0.0077
+IEEE-CIS,1,0.8670,0.0025,0.4491,0.0040,0.4420,0.0083,0.4732,0.0309,0.4156,0.0096
+IEEE-CIS,10,0.8635,0.0005,0.4454,0.0054,0.4390,0.0023,0.4801,0.0113,0.4045,0.0069
+IEEE-CIS,IID,0.8633,0.0009,0.4508,0.0015,0.4337,0.0030,0.4410,0.0209,0.4277,0.0175
