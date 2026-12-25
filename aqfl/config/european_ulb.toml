@@ -1,0 +1,7 @@
+dataset = "European ULB"
+partition = "IID"
+seed = 0
+condition = "C1"
+rounds = 8
+device = "cuda"
+data_root = "../../Data"

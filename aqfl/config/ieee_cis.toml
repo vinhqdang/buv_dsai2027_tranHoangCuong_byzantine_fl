@@ -1,0 +1,7 @@
+dataset = "IEEE-CIS"
+partition = "IID"
+seed = 0
+condition = "C1"
+rounds = 25
+device = "cuda"
+data_root = "../../Data"

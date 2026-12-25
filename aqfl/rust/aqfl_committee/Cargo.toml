@@ -1,0 +1,13 @@
+[package]
+name = "aqfl_committee"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "aqfl_committee"
+crate-type = ["cdylib"]
+
+[dependencies]
+ark-ff = "0.5"
+rand = "0.8"
+pyo3 = { version = "0.27", features = ["extension-module"] }
